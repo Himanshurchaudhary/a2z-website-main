@@ -2,6 +2,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { siteConfig } from "@/lib/siteConfig";
+import StyledJsxRegistry from "./registry";
 
 export const metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -58,10 +59,12 @@ export default function RootLayout({ children }) {
         `}</style>
       </head>
       <body>
-        <Header />
-        <main>{children}</main>
-        <Footer />
-        <WhatsAppButton />
+        <StyledJsxRegistry>
+          <Header />
+          <main>{children}</main>
+          <Footer />
+          <WhatsAppButton />
+        </StyledJsxRegistry>
       </body>
     </html>
   );
