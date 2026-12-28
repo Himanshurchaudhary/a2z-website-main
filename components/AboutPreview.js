@@ -66,7 +66,7 @@ export default function AboutPreview() {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: siteConfig.legalName,
-    foundingDate: "2021",
+    foundingDate: "2024",
     description:
       "Import, export, wholesale and distribution of fresh fruits and vegetables in the UAE.",
     address: locations.map((l) => ({
@@ -184,7 +184,7 @@ export default function AboutPreview() {
           </figure>
           <div className="badge">
             <span>Since</span>
-            <b>2021</b>
+            <b>2024</b>
           </div>
         </div>
       </div>

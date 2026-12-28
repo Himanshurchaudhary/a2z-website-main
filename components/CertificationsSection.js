@@ -150,7 +150,7 @@ function Heading({ eyebrow, title }) {
           SINCE
         </text>
         <text className="cs-sealYear" x="75" y="92">
-          2021
+          2024
         </text>
       </svg>
     </header>

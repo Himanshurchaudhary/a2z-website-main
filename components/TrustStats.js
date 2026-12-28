@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 const stats = [
-  { value: 10, label: "Years of Experience" },
+  { value: 3, label: "Years of Experience" },
   { value: 15, label: "Countries Served" },
   { value: 50, label: "Fruits & Vegetables" },
   { value: 500, label: "Happy Clients" },

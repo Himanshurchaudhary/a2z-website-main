@@ -7,7 +7,7 @@ const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--display" 
 
 const title = "Import, Export & Wholesale Food Services in Dubai | A2Z Trading";
 const description =
-  "A2Z Trading LLC offers fruit and vegetable import, export, wholesale distribution and food commodity trading in Dubai, UAE, plus grocery delivery via CPNA Foods.";
+  "A2Z Trading LLC offers fruit and vegetable import, export, wholesale distribution and food commodity trading in Dubai, UAE, plus grocery delivery via A2Z E-commerce.";
 
 export const metadata = {
   title: { absolute: title },
@@ -22,7 +22,7 @@ const services = [
   ["Export and international trade", "We connect suppliers and buyers across regional and international markets from our UAE base.", ["Supplier links", "Trade sourcing"]],
   ["Wholesale and distribution", "Supply from Al Aweer market for businesses that buy regularly or in volume.", ["Supermarkets", "Wholesalers", "Hotels", "Restaurants"]],
   ["Food commodity trading", "Beyond produce, we trade everyday food lines for retail and hospitality.", ["Dairy", "Eggs", "Edible oils", "Fats"]],
-  ["Grocery delivery with CPNA Foods", "Households in Dubai order groceries on the CPNA Foods website and mobile app.", ["Website", "Mobile app", "Home delivery"]],
+  ["Grocery delivery with A2Z E-commerce", "Households in Dubai order groceries on the A2Z E-commerce website and mobile app.", ["Website", "Mobile app", "Home delivery"]],
 ];
 const photos = {
   0: ["/images/produce-shipment-uae-service-page-2.webp", "Shipping containers bringing fresh produce to the UAE"],
@@ -39,7 +39,7 @@ const steps = [
 const faqs = [
   ["Do you supply restaurants and hotels?", "Yes. We supply supermarkets, wholesalers, hotels and restaurants."],
   ["Which countries do you source from?", `Our sources include ${origins.join(", ")}.`],
-  ["Can I order for my home?", "Yes, through CPNA Foods, our associated grocery delivery brand in Dubai."],
+  ["Can I order for my home?", "Yes, through A2Z E-commerce, our associated grocery delivery brand in Dubai."],
 ];
 
 export default function ServicesPage() {
@@ -78,7 +78,7 @@ export default function ServicesPage() {
         <div className="intro">
           <nav aria-label="Breadcrumb"><Link href="/">Home</Link> / <span aria-current="page">Services</span></nav>
           <h1>{"Fresh produce and food trading services in Dubai".split(" ").map((w, i) => [<span key={i} style={{ "--w": i }}>{w}</span>, " "])}</h1>
-          <p>Import, export, wholesale and delivery from A2Z Trading LLC, trading since 2021.</p>
+          <p>Import, export, wholesale and delivery from A2Z Trading LLC, trading since 2024.</p>
           <Link href="/contact" className="btn">Request a quote</Link>
         </div>
         <div className="visual">
@@ -90,7 +90,7 @@ export default function ServicesPage() {
             <svg className="stamp" viewBox="0 0 120 120" aria-hidden="true">
               <circle cx="60" cy="60" r="58" />
               <path id="ring" d="M60 16a44 44 0 1 1-.1 0" />
-              <text><textPath href="#ring" textLength="268">A2Z TRADING LLC, DUBAI, SINCE 2021</textPath></text>
+              <text><textPath href="#ring" textLength="268">A2Z TRADING LLC, DUBAI, SINCE 2024</textPath></text>
               <text className="mid" x="60" y="69" textAnchor="middle">A2Z</text>
             </svg>
           </div>
@@ -141,7 +141,7 @@ export default function ServicesPage() {
             <dd><span className="count" style={{ "--to": n }} aria-hidden="true" /><span className="sr">{n}+</span></dd>
           </div>
         ))}
-        <div><dt>trading since</dt><dd>2021</dd></div>
+        <div><dt>trading since</dt><dd>2024</dd></div>
       </dl>
 
       <section className="stack" aria-label="Our services">

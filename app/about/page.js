@@ -5,9 +5,13 @@ import { siteConfig } from "@/lib/siteConfig";
 
 const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--display" });
 
+// A2Z ki apni e-commerce website
+const shopUrl = "https://a2ztradinguae.shop/";
+const shopLink = <a href={shopUrl} target="_blank" rel="noopener">a2ztradinguae.shop</a>;
+
 const title = "About A2Z Trading LLC | Fruit & Vegetable Supplier in Dubai, UAE";
 const description =
-  "A2Z Trading LLC imports and supplies fresh fruits, vegetables and food products in the UAE since 2021. Wholesale from Dubai, grocery delivery via CPNA Foods.";
+  "A2Z Trading LLC imports and supplies fresh fruits, vegetables and food products in the UAE since 2024. Wholesale from Dubai, shop online at a2ztradinguae.shop.";
 const image = "/images/fresh-fruits-vegetables-dubai-about.webp";
 
 export const metadata = {
@@ -18,7 +22,7 @@ export const metadata = {
   twitter: { card: "summary_large_image", title, description, images: [image] },
 };
 
-const stats = [["100+", "sea shipments"], ["50+", "air shipments"], ["7+", "countries"], ["2021", "trading since"]];
+const stats = [["100+", "sea shipments"], ["50+", "air shipments"], ["7+", "countries"], ["2024", "trading since"]];
 const origins = ["India", "Vietnam", "China", "Iran", "Pakistan", "Bangladesh"];
 const goods = [
   ["Fresh fruits and vegetables", "Our core trade, supplied from Al Aweer market in Dubai."],
@@ -32,13 +36,14 @@ const details = [
   ["Company type", "Limited Liability Company"],
   ["Registered location", "Sharjah Media City (Shams), Entry E88, Sharjah, UAE"],
   ["Market location", "Al Aweer Central Fruits & Vegetable Market, Ras Al Khor, Dubai"],
-  ["Trading since", "2021"],
+  ["Trading since", "2024"],
+  ["Online store", shopLink],
   ["Grocery brand", "CPNA Foods"],
 ];
 const faqs = [
   ["Where is A2Z Trading LLC located?", "We are registered in Sharjah Media City (Shams) and trade from Al Aweer Central Fruits & Vegetable Market in Dubai."],
   ["Who do you supply?", "Supermarkets, wholesalers, hotels, restaurants and home delivery customers."],
-  ["Can households order from you?", "Yes. CPNA Foods, our associated grocery brand, delivers in Dubai through its website and mobile app."],
+  ["Can households order from you?", <>Yes. You can order online from our own e-commerce website, {shopLink}.</>],
 ];
 
 export default function AboutPage() {
@@ -54,7 +59,7 @@ export default function AboutPage() {
         mainEntity: {
           "@type": "Organization",
           name: siteConfig.legalName,
-          foundingDate: "2021",
+          foundingDate: "2024",
           areaServed: "AE",
           brand: { "@type": "Brand", name: "CPNA Foods" },
           address: [
@@ -106,7 +111,7 @@ export default function AboutPage() {
         <div className="prose">
           <p>We are a UAE import and export company focused on fresh produce and food commodities. Our daily work connects suppliers with distributors, wholesalers and retailers.</p>
           <p>The UAE links markets in Asia, Africa, Europe and the Middle East. From this hub we build long-term supplier relationships, widen our distribution network and keep quality at the centre of every order.</p>
-          <p>Alongside wholesale trade, we are connected with CPNA Foods, which takes groceries directly to customers in Dubai.</p>
+          <p>Alongside wholesale trade, we run our own online store, {shopLink}.</p>
         </div>
       </section>
 
@@ -133,9 +138,14 @@ export default function AboutPage() {
         </ul>
       </section>
 
-      <section className="cpna">
-        <h2>CPNA Foods: groceries delivered in Dubai</h2>
-        <p>Order fresh fruits, vegetables and daily essentials on the website or mobile app. Business buyers come to A2Z Trading; households shop with CPNA Foods.</p>
+      <section className="shop">
+        <div>
+          <h2>Doorstep Delivery? Shop online</h2>
+          <p>Order from A2Z Trading’s own e-commerce website: food, beverages and household goods.</p>
+        </div>
+        <a href={shopUrl} className="shopBtn" target="_blank" rel="noopener">
+          a2ztradinguae.shop <span aria-hidden="true">→</span>
+        </a>
       </section>
 
       <section className="section split">
@@ -196,6 +206,7 @@ const css = `
 .abt .split { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 48px; align-items: start; }
 .abt .split > h2 { position: sticky; top: 100px; }
 .abt .prose { display: grid; gap: 18px; max-width: 65ch; font-size: 1.08rem; }
+.abt .prose a, .abt .details a, .abt .faq a { color: #036f86; font-weight: 700; text-decoration: underline; }
 
 .abt .route { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); gap: 56px; padding: 80px var(--pad); background: var(--mist); }
 .abt .route ul { margin-top: 28px; }
@@ -209,8 +220,12 @@ const css = `
 .abt .goods li:hover { padding-left: 16px; box-shadow: inset 4px 0 var(--sun); }
 .abt .goods h3 { font-size: 1.35rem; }
 
-.abt .cpna { padding: 72px var(--pad); background: var(--teal); color: #fff; display: grid; gap: 16px; }
-.abt .cpna p { max-width: 60ch; }
+.abt .shop { padding: 80px var(--pad); background: var(--teal); color: #fff; display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between; align-items: center; }
+.abt .shop div { display: grid; gap: 14px; max-width: 52ch; }
+.abt .shopBtn { display: inline-flex; align-items: center; gap: 16px; padding: 10px 10px 10px 30px; border-radius: 99px; background: var(--sun); color: var(--ink); font-weight: 700; font-size: clamp(1.1rem, 2.6vw, 1.8rem); animation: abt-pulse 2s ease-out infinite; }
+.abt .shopBtn span { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--ink); color: #fff; transition: rotate 0.3s; }
+.abt .shopBtn:hover span { rotate: -45deg; }
+.abt .shopBtn:focus-visible { outline-color: var(--ink); }
 
 .abt .details div { display: grid; grid-template-columns: 11rem 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid #0b2a3c1f; }
 .abt .details dt { font-weight: 700; }
@@ -220,6 +235,7 @@ const css = `
 
 .abt .cta { padding: 72px var(--pad); background: var(--ink); color: #fff; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center; }
 
+@keyframes abt-pulse { from { box-shadow: 0 0 0 0 rgb(255 201 40 / 0.7); } 70%, to { box-shadow: 0 0 0 18px rgb(255 201 40 / 0); } }
 @keyframes abt-rise { from { transform: translateY(28px); } }
 @keyframes abt-draw { from { transform: scaleX(0); } }
 @keyframes abt-reveal { from { clip-path: inset(30% 0 0 0); } to { clip-path: inset(0); } }

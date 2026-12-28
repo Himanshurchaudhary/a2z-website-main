@@ -14,6 +14,8 @@ const links = [
   { href: "/certifications", label: "Certifications" },
   { href: "/how-to-order", label: "How to Order" },
   { href: "/contact", label: "Contact" },
+    { href: "/gallery", label: "Gallery" },
+
 ];
 
 const phoneHref = siteConfig.phone.replace(/\s+/g, "");

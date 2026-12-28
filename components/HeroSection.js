@@ -80,14 +80,6 @@ export default function HeroSection() {
       </div>
       <div className="shade" aria-hidden="true" />
 
-      {/* animated shipping route */}
-      <svg className="map" viewBox="0 0 600 260" fill="none" aria-hidden="true">
-        <path className="sea" d="M30 220C150 40 330 20 420 120S540 130 575 45" />
-        <path className="cargo" pathLength="100" d="M30 220C150 40 330 20 420 120S540 130 575 45" />
-        <circle className="port" cx="30" cy="220" r="6" />
-        <circle className="port" cx="575" cy="45" r="6" />
-      </svg>
-
       <div className="wrap content">
         <p className="company">{siteConfig.legalName}</p>
         <h1 className="sr">{siteConfig.tagline}</h1>
@@ -241,27 +233,6 @@ export default function HeroSection() {
             linear-gradient(90deg, rgba(4, 36, 45, 0.6), rgba(4, 36, 45, 0.22) 48%, transparent 75%),
             linear-gradient(0deg, rgba(4, 36, 45, 0.62), transparent 45%);
         }
-
-        .map {
-          position: absolute;
-          z-index: 1;
-          top: 9%;
-          right: 4%;
-          width: min(50%, 600px);
-          overflow: visible;
-          pointer-events: none;
-        }
-        .sea { stroke: rgba(255, 255, 255, 0.65); stroke-width: 2; stroke-dasharray: 4 10; animation: march 1.1s linear infinite; }
-        .cargo {
-          stroke: var(--primary);
-          stroke-width: 5;
-          stroke-linecap: round;
-          stroke-dasharray: 8 100;
-          filter: drop-shadow(0 0 6px var(--primary));
-          animation: travel 4s linear infinite;
-        }
-        .port { fill: var(--primary); transform-box: fill-box; transform-origin: center; animation: port 1.8s ease-in-out infinite; }
-        .paused .map * { animation-play-state: paused; }
 
         .wrap {
           position: relative;
@@ -471,9 +442,6 @@ export default function HeroSection() {
         @keyframes edgeNext { from { transform: translateX(100%); } 85% { opacity: 1; } to { transform: translateX(0); opacity: 0; } }
         @keyframes edgePrev { from { transform: translateX(-100%); } 85% { opacity: 1; } to { transform: translateX(0); opacity: 0; } }
         @keyframes shine { from { transform: translateX(-120%); } 30%, to { transform: translateX(270%); } }
-        @keyframes march { to { stroke-dashoffset: -14; } }
-        @keyframes travel { from { stroke-dashoffset: 8; } to { stroke-dashoffset: -100; } }
-        @keyframes port { 50% { transform: scale(1.7); opacity: 0.55; } }
         @keyframes wordGlow { 0%, 50%, 72%, 100% { color: rgba(255, 255, 255, 0.92); } 61% { color: #8fe9fa; } }
         @keyframes ruleLive { 50% { scale: 1.45 1; } }
         @keyframes bob { 50% { translate: 0 -4px; } }
@@ -503,7 +471,6 @@ export default function HeroSection() {
         @media (max-width: 700px) {
           .shade { background: linear-gradient(0deg, rgba(4, 36, 45, 0.82), rgba(4, 36, 45, 0.5) 55%, transparent); }
           .content { padding-bottom: 32px; }
-          .map { top: 24px; right: 5%; width: 90%; }
           .rail { gap: 12px; padding-bottom: 18px; }
           .arrow { display: none; }
           .tab { font-size: 0.85rem; }
@@ -517,7 +484,6 @@ export default function HeroSection() {
         @media (max-height: 520px) and (orientation: landscape) {
           .hero { min-height: 100svh; }
           .title { font-size: 2rem; }
-          .map { display: none; }
           .content { padding-top: 32px; padding-bottom: 20px; }
           .text { margin-top: 10px; }
           .actions { margin-top: 16px; }
@@ -531,8 +497,7 @@ export default function HeroSection() {
           .company, .company::before, .show .char, .show .w, .show .rule,
           .actions :global(a) { animation: none !important; }
           .leave { visibility: hidden; animation: none; }
-          .bar, .pause, .cargo { display: none; }
-          .map * { animation: none; }
+          .bar, .pause { display: none; }
           .actions :global(a)::before, .tab, .label, .ctrl { transition: none; }
         }
       `}</style>

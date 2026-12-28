@@ -13,6 +13,7 @@ const quickLinks = [
   { href: "/services", label: "Services" },
   { href: "/how-to-order", label: "How to Order" },
   { href: "/contact", label: "Contact" },
+  { href: "/gallery", label: "Gallery" },
 ];
 
 // Ek lehar 240px chaudi hai, pattern se poori width mein repeat hoti hai

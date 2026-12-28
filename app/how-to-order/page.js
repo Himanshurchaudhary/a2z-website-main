@@ -12,6 +12,9 @@ export const metadata = {
   openGraph: { title, description, url: "/how-to-order", type: "website" },
 };
 
+// A2Z ki apni e-commerce website (home orders ke liye)
+const shopUrl = "https://a2ztradinguae.shop/";
+
 // Unsplash ki free photos. Apni photos lagani ho to yahan path badal dein.
 const u = (id) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=800&q=70`;
 
@@ -101,9 +104,12 @@ export default function HowToOrderPage() {
           <p>Send us your list and we will reply with a quote.</p>
           <Link href="/contact" className="btn">Contact us <span aria-hidden="true">→</span></Link>
         </div>
-        <div>
-          <h2>Home orders</h2>
-          <p>Shop on the website or mobile app of CPNA Foods, our grocery delivery brand in Dubai.</p>
+        <div className="home">
+          <h2>Doorstep Delivery ? Shop online</h2>
+          <p>Order from A2Z Trading’s own e-commerce website: food, beverages and household goods.</p>
+          <a href={shopUrl} className="btn shop" target="_blank" rel="noopener">
+            a2ztradinguae.shop <span aria-hidden="true">→</span>
+          </a>
         </div>
       </section>
     </main>
@@ -144,9 +150,13 @@ const css = `
 .ord .items li:hover img { scale: 1.15; }
 .ord .items span { position: absolute; left: 10px; bottom: 10px; padding: 7px 16px; border-radius: 99px; background: #fff; font-weight: 700; transition: background 0.3s; }
 .ord .items li:hover span { background: var(--yellow); }
-.ord .two { display: grid; grid-template-columns: 1fr 1fr; }
+.ord .two { display: grid; grid-template-columns: 2fr 3fr; }
 .ord .two > div { display: grid; gap: 16px; justify-items: start; align-content: start; padding: 64px 40px; background: var(--deep); color: #fff; }
 .ord .two > div:last-child { background: var(--yellow); color: var(--ink); }
+.ord .home h2 { font-size: clamp(2rem, 4.4vw, 3.2rem); }
+.ord .shop { margin-top: 8px; padding: 10px 10px 10px 30px; background: var(--ink); color: #fff; font-size: clamp(1.1rem, 2.6vw, 1.8rem); animation: ord-pulse 2s ease-out infinite; }
+.ord .shop span { background: var(--yellow); color: var(--ink); }
+@keyframes ord-pulse { from { box-shadow: 0 0 0 0 rgb(11 42 60 / 0.5); } 70%, to { box-shadow: 0 0 0 18px rgb(11 42 60 / 0); } }
 @keyframes ord-up { from { translate: 0 40px; } }
 @keyframes ord-scroll { to { translate: 0 -50%; } }
 @keyframes ord-road { to { translate: -60px 0; } }

@@ -65,7 +65,7 @@ export default async function CertificationsPage() {
           <circle cx="75" cy="75" r="43" />
           <g className="spin"><text><textPath href="#crt-ring" textLength="344">A2Z TRADING LLC • SHARJAH • UAE •</textPath></text></g>
           <text className="small" x="75" y="66">SINCE</text>
-          <text className="year" x="75" y="94">2021</text>
+          <text className="year" x="75" y="94">2024</text>
         </svg>
       </header>
 
@@ -85,7 +85,7 @@ export default async function CertificationsPage() {
               <p className="note">{d.note}</p>
               {d.until && (
                 <div className="timer" data-until={d.until}>
-                  <p>Valid until 29 April 2030</p>
+                  {/* <p>Valid until 29 April 2030</p> */}
                   <ul>{time.map(([unit, v]) => <li key={unit}><b>{v}</b>{unit}</li>)}</ul>
                 </div>
               )}
